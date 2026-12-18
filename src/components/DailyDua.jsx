@@ -46,7 +46,7 @@ const DailyDua = ({ language, t }) => {
 
     const openStory = () => setStory({
         arabic: dua.arabic,
-        translation: isAr ? null : dua.english,
+        translation: dua.english, // stories always carry the English translation
         source,
         kicker: offset === 0 ? t.duaOfDay : t.dua,
         arabicFont: "'Amiri', serif",

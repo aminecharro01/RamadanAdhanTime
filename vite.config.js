@@ -23,7 +23,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
+      includeAssets: ['logo.png', 'logo-mark.png', 'apple-touch-icon.png'],
       workbox: {
         runtimeCaching: [
           {
@@ -53,7 +53,8 @@ export default defineConfig({
         name: 'AdhanTime',
         short_name: 'AdhanTime',
         description: 'Modern Islamic Utility App for Prayer Times and Quran',
-        theme_color: '#10b981',
+        theme_color: '#0d152a',
+        background_color: '#0d152a',
         icons: [
           {
             src: 'pwa-192x192.png',
@@ -66,10 +67,10 @@ export default defineConfig({
             type: 'image/png'
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'pwa-maskable-512x512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable'
+            purpose: 'maskable'
           }
         ]
       }

@@ -1,27 +1,23 @@
 import { useState, useEffect } from 'react';
 import { Share2, Download, ImageIcon, Loader2 } from 'lucide-react';
 import Modal from './Modal';
-import { createStoryImage, shareOrDownload, downloadBlob } from '../services/storyImage';
+import { createStoryImage, shareOrDownload, downloadBlob, STORY_THEMES } from '../services/storyImage';
 
-const THEMES = [
-    { id: 'emerald', swatch: 'from-emerald-950 via-emerald-800 to-slate-900' },
-    { id: 'night', swatch: 'from-indigo-950 via-indigo-800 to-slate-950' },
-    { id: 'sunset', swatch: 'from-rose-950 via-orange-900 to-stone-900' },
-];
+const THEMES = Object.entries(STORY_THEMES);
 
 /**
  * Preview + share of a 9:16 story image.
  * content = { arabic, translation, source, kicker, arabicFont, filename }
  */
 const StoryShare = ({ content, onClose, t }) => {
-    const [theme, setTheme] = useState('emerald');
+    const [theme, setTheme] = useState('night');
     const [image, setImage] = useState(null); // { theme, blob, url }
     const [busy, setBusy] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
         let url = null;
-        createStoryImage({ ...content, theme, footer: `${t.appTitle} · ${window.location.host}` })
+        createStoryImage({ ...content, theme, brand: t.appTitle, site: window.location.host })
             .then(blob => {
                 if (cancelled) return;
                 url = URL.createObjectURL(blob);
@@ -58,12 +54,14 @@ const StoryShare = ({ content, onClose, t }) => {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    {THEMES.map(th => (
+                    {THEMES.map(([id, colors]) => (
                         <button
-                            key={th.id}
-                            onClick={() => setTheme(th.id)}
-                            aria-label={th.id}
-                            className={`w-9 h-9 rounded-full bg-gradient-to-br ${th.swatch} border-2 ${theme === th.id ? 'border-emerald-300 scale-110' : 'border-white/20'} transition-transform`}
+                            key={id}
+                            onClick={() => setTheme(id)}
+                            aria-label={id}
+                            aria-pressed={theme === id}
+                            style={{ background: `linear-gradient(135deg, ${colors.bg} 50%, ${colors.line} 50%)` }}
+                            className={`w-9 h-9 rounded-full border-2 ${theme === id ? 'border-emerald-300 scale-110' : 'border-white/20'} transition-transform`}
                         />
                     ))}
                 </div>

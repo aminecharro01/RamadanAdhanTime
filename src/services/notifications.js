@@ -30,7 +30,7 @@ export const markSent = (id) => {
 
 export const showNotification = async (title, body, tag) => {
     if (!notificationsSupported() || Notification.permission !== 'granted') return;
-    const options = { body, tag, icon: '/pwa-192x192.png', badge: '/pwa-192x192.png' };
+    const options = { body, tag, icon: '/pwa-192x192.png', badge: '/badge-96x96.png' };
     try {
         // Android Chrome only allows notifications from the service worker.
         const reg = await navigator.serviceWorker?.getRegistration?.();

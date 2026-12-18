@@ -7,6 +7,7 @@ const LocationHeader = ({ gregorian, hijri, appTitle, source, t, language }) => 
 
     return (
         <div className="flex flex-col items-center justify-center text-center gap-2 mb-2">
+            <img src="/logo.png?v=2" alt="" width="60" height="60" />
             <h1 className="text-4xl font-bold text-white tracking-tight drop-shadow-md">
                 {appTitle}
             </h1>

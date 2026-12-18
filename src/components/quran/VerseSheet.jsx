@@ -46,6 +46,19 @@ const VerseSheet = ({ verse, surah, arabic, translation, fontCss, bookmarks, onP
 
     const share = () => navigator.share?.({ text: shareText }).catch(() => { });
 
+    // Stories always carry the English translation, whatever the reader's translation setting
+    const openStory = async () => {
+        const english = await loadText('en').then(({ text }) => text[verse.n - 1]).catch(() => null);
+        setStory({
+            arabic,
+            translation: english,
+            source: `${language === 'ar' ? surah.name : surah.englishName} ${verse.s}:${verse.a}`,
+            kicker: t.holyQuran,
+            arabicFont: fontCss,
+            filename: `quran-${verse.s}-${verse.a}.png`,
+        });
+    };
+
     const saveNote = () => {
         if (note.trim() || bookmark) bookmarks.setNote('bookmark', verse.s, verse.a, note.trim());
     };
@@ -73,14 +86,7 @@ const VerseSheet = ({ verse, surah, arabic, translation, fontCss, bookmarks, onP
                     <Action
                         icon={ImageIcon}
                         label={t.shareStory}
-                        onClick={() => setStory({
-                            arabic,
-                            translation: translation || null,
-                            source: `${language === 'ar' ? surah.name : surah.englishName} ${verse.s}:${verse.a}`,
-                            kicker: t.holyQuran,
-                            arabicFont: fontCss,
-                            filename: `quran-${verse.s}-${verse.a}.png`,
-                        })}
+                        onClick={openStory}
                     />
                 </div>
 
