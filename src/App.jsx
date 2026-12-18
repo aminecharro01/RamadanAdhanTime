@@ -9,6 +9,7 @@ import { useLanguage } from './hooks/useLanguage';
 import { useSettings } from './hooks/useSettings';
 import { useNow } from './hooks/useNow';
 import { useNotifications } from './hooks/useNotifications';
+import { usePush } from './hooks/usePush';
 import { getPrayerSchedule, formatTime, toDateKey } from './utils/dateUtils';
 import { getGradientClass } from './utils/gradientUtils';
 import { cities, findNearestCity, LOCAL_LOCATION } from './data/cities';
@@ -35,6 +36,7 @@ import Loader from './components/Loader';
 import AudioPlayerBar from './components/AudioPlayerBar';
 import UpdatePrompt from './components/UpdatePrompt';
 import InstallPrompt from './components/InstallPrompt';
+import Announcement from './components/Announcement';
 
 const PRAYER_ROWS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
@@ -66,6 +68,7 @@ function App() {
   const schedule = useMemo(() => getPrayerSchedule(today, tomorrow, now), [today, tomorrow, now]);
 
   useNotifications({ settings, today, tomorrow, t, cityName: displayCity });
+  const pushActive = usePush({ settings, language, coordinates, habousCityId });
 
   const selectCity = (city) => {
     updateSettings(prev => ({
@@ -165,7 +168,7 @@ function App() {
         {openView === 'qibla' && <QiblaView key="qibla" onClose={closeView} coordinates={coordinates} t={t} />}
         {openView === 'adhkar' && <AdhkarView key="adhkar" onClose={closeView} t={t} language={language} />}
         {openView === 'settings' && (
-          <SettingsView key="settings" onClose={closeView} settings={settings} update={updateSettings} t={t} />
+          <SettingsView key="settings" onClose={closeView} settings={settings} update={updateSettings} pushActive={pushActive} t={t} />
         )}
       </AnimatePresence>
       </Suspense>
@@ -206,6 +209,7 @@ function App() {
               language={language}
             />
 
+            <Announcement language={language} t={t} />
             <InstallPrompt t={t} />
 
             <DailyDua language={language} t={t} />

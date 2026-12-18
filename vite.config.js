@@ -10,6 +10,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: ['index.html', 'admin.html'],
       output: {
         // Libraries change rarely: separate chunks stay cached between app updates
         manualChunks: (id) => {
@@ -31,6 +32,9 @@ export default defineConfig({
       includeAssets: ['logo.png', 'logo-mark.png', 'apple-touch-icon.png'],
       workbox: {
         clientsClaim: true,
+        // The dashboard is not part of the offline app
+        globIgnores: ['**/admin*'],
+        navigateFallbackDenylist: [/^\/admin/, /^\/api\//],
         importScripts: ['/sw-notifications.js'],
         runtimeCaching: [
           {

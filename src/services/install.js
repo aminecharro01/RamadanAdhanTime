@@ -7,11 +7,11 @@ const SNOOZE_KEY = 'adhanTime_installSnooze_v1';
 const SNOOZE_MS = 14 * 86400000;
 
 const ua = navigator.userAgent;
-const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // Browsers inside other apps cannot add to the home screen
 const isInAppBrowser = /Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
 
-const isStandalone = () =>
+export const isStandalone = () =>
     navigator.standalone === true ||
     ['standalone', 'fullscreen', 'minimal-ui'].some(m => window.matchMedia(`(display-mode: ${m})`).matches);
 

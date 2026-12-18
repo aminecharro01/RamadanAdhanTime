@@ -46,7 +46,7 @@ const Segmented = ({ options, value, onChange }) => (
     </div>
 );
 
-const SettingsView = ({ onClose, settings, update, t }) => {
+const SettingsView = ({ onClose, settings, update, pushActive, t }) => {
     const [permission, setPermission] = useState(
         notificationsSupported() ? Notification.permission : 'unsupported'
     );
@@ -114,7 +114,7 @@ const SettingsView = ({ onClose, settings, update, t }) => {
                             </div>
                         </>
                     )}
-                    <p className="text-xs text-white/45">{t.notifyWhileOpen}</p>
+                    <p className="text-xs text-white/45">{pushActive ? t.notifyWhenClosed : t.notifyWhileOpen}</p>
                 </Section>
 
                 <Section icon={Volume2} title={t.sound}>
