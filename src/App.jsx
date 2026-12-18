@@ -33,6 +33,7 @@ import DailyDua from './components/DailyDua';
 import KhatmTracker from './components/KhatmTracker';
 import Loader from './components/Loader';
 import AudioPlayerBar from './components/AudioPlayerBar';
+import UpdatePrompt from './components/UpdatePrompt';
 
 const PRAYER_ROWS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
@@ -268,6 +269,7 @@ function App() {
         )}
       </AnimatePresence>
 
+      <UpdatePrompt t={t} notify={settings.notificationsEnabled} />
       <AudioPlayerBar language={language} />
       <Footer t={t} />
     </div>

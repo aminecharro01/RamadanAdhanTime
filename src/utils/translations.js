@@ -63,6 +63,11 @@ export const translations = {
         timeFormat: "Time format",
         h12: "12-hour",
         h24: "24-hour",
+        updateTitle: "New version available",
+        updateBody: "Update AdhanTime to get the latest improvements.",
+        updateNow: "Update",
+        updateLater: "Later",
+
         notifications: "Prayer notifications",
         enableNotifications: "Enable notifications",
         notificationsBlocked: "Notifications are blocked. Allow them in your browser settings.",
@@ -187,6 +192,11 @@ export const translations = {
         timeFormat: "صيغة الوقت",
         h12: "12 ساعة",
         h24: "24 ساعة",
+        updateTitle: "يتوفر إصدار جديد",
+        updateBody: "حدّث التطبيق للحصول على آخر التحسينات.",
+        updateNow: "تحديث",
+        updateLater: "لاحقاً",
+
         notifications: "تنبيهات الصلاة",
         enableNotifications: "تفعيل التنبيهات",
         notificationsBlocked: "التنبيهات محظورة. اسمح بها من إعدادات المتصفح.",

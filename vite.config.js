@@ -4,6 +4,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    // Identifies the running build (commit on Vercel, build time elsewhere)
+    __BUILD_ID__: JSON.stringify(globalThis.process?.env.VERCEL_GIT_COMMIT_SHA || String(Date.now())),
+  },
   build: {
     rollupOptions: {
       output: {
@@ -22,9 +26,12 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new version waits until the user accepts it in UpdatePrompt
+      registerType: 'prompt',
       includeAssets: ['logo.png', 'logo-mark.png', 'apple-touch-icon.png'],
       workbox: {
+        clientsClaim: true,
+        importScripts: ['/sw-notifications.js'],
         runtimeCaching: [
           {
             // Recitations already listened to stay available offline
