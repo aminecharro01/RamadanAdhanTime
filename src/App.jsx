@@ -34,6 +34,7 @@ import KhatmTracker from './components/KhatmTracker';
 import Loader from './components/Loader';
 import AudioPlayerBar from './components/AudioPlayerBar';
 import UpdatePrompt from './components/UpdatePrompt';
+import InstallPrompt from './components/InstallPrompt';
 
 const PRAYER_ROWS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
@@ -204,6 +205,8 @@ function App() {
               t={t}
               language={language}
             />
+
+            <InstallPrompt t={t} />
 
             <DailyDua language={language} t={t} />
 

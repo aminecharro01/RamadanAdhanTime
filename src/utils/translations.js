@@ -68,6 +68,11 @@ export const translations = {
         updateNow: "Update",
         updateLater: "Later",
 
+        installTitle: "Install AdhanTime",
+        installBody: "Open it from your home screen, full screen and offline.",
+        installNow: "Install",
+        installIosSteps: "Tap Share in your browser, then “Add to Home Screen”.",
+
         notifications: "Prayer notifications",
         enableNotifications: "Enable notifications",
         notificationsBlocked: "Notifications are blocked. Allow them in your browser settings.",
@@ -196,6 +201,11 @@ export const translations = {
         updateBody: "حدّث التطبيق للحصول على آخر التحسينات.",
         updateNow: "تحديث",
         updateLater: "لاحقاً",
+
+        installTitle: "ثبّت تطبيق وقت الأذان",
+        installBody: "افتحه من الشاشة الرئيسية، بملء الشاشة وبدون إنترنت.",
+        installNow: "تثبيت",
+        installIosSteps: "اضغط «مشاركة» في المتصفح ثم «إضافة إلى الشاشة الرئيسية».",
 
         notifications: "تنبيهات الصلاة",
         enableNotifications: "تفعيل التنبيهات",

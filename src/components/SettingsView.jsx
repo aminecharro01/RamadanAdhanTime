@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Settings, Bell, BellOff, Clock, Volume2, BookOpen } from 'lucide-react';
 import Modal from './Modal';
+import InstallPrompt from './InstallPrompt';
 import { notificationsSupported, requestPermission, playAdhan, stopAdhan } from '../services/notifications';
 import { toDateKey } from '../utils/dateUtils';
 
@@ -61,6 +62,8 @@ const SettingsView = ({ onClose, settings, update, t }) => {
     return (
         <Modal title={t.settings} icon={Settings} onClose={() => { stopAdhan(); onClose(); }}>
             <div className="space-y-4 pb-2">
+                <InstallPrompt t={t} permanent />
+
                 <Section icon={Clock} title={t.timeFormat}>
                     <Segmented
                         value={settings.use24h}
